@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girivar Bhawan Hostel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(to right, #eef2f3, #8e9eab);
+}
+
+/* NAVBAR */
+nav{
+    background:#1e3c72;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+/* HERO */
+.hero{
+    background:url('https://files.askiitians.com/cdn1/images/2015427-151353863-8737-img_2.jpg');
+    background-size:cover;
+    color:rgb(9, 1, 1);
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+/* SECTION */
+section{
+    padding:40px 20px;
+    text-align:center;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    max-width:800px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+/* BUTTON */
+button{
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+/* FORM */
+input, textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+}
+
+/* LOGIN MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    margin:10% auto;
+    width:300px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#info">Hostel Info</a>
+    <a href="#fees">Fees</a>
+    <a href="#leave">Leave Form</a>
+    <a href="#map">Location</a>
+    <a href="#" onclick="openLogin()">Login</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <h1>GIRIVAR BHAWAN</h1>
+    <p>Boys Hostel</p>
+</div>
+
+<!-- INFO -->
+<section id="info">
+<div class="card">
+    <h2>About Hostel</h2>
+    <p>
+        Girivar Bhawan has 351 single seater rooms. Hostel has four-story building divided into A, B, C and D blocks.
+    </p>
+
+    <h3>Services</h3>
+    <ul>
+        <li>LAN - Kabhi chalta nhi 😅</li>
+        <li>Mess - Theek thak hai</li>
+        <li>Water - Hard water</li>
+        <li>Washing Machine - Mostly kharab</li>
+        <li>Gym - naam ka</li>
+    </ul>
+
+    <h3>Rules</h3>
+    <ul>
+        <li>No Vehicles</li>
+        <li>No Smoking / Alcohol</li>
+        <li>No Electric appliances</li>
+    </ul>
+</div>
+</section>
+
+<!-- FEES -->
+<section id="fees">
+<div class="card">
+<h2>Hostel Fee Details</h2>
+
+<table>
+<tr><th>Room</th><th>No</th><th>Fee</th></tr>
+<tr><td>Single</td><td>300</td><td>₹10000</td></tr>
+<tr><td>Double</td><td>20</td><td>₹7000</td></tr>
+<tr><td>Triple</td><td>20</td><td>₹5000</td></tr>
+</table>
+
+<p>Mess + Electricity: ₹34500</p>
+</div>
+</section>
+
+<!-- LEAVE FORM -->
+<section id="leave">
+<div class="card">
+<h2>Leave Application</h2>
+
+<form onsubmit="submitLeave(event)">
+<input type="text" placeholder="Name" required>
+<input type="text" placeholder="Student ID" required>
+
+<input type="text" pattern="\+91-[0-9]{5}-[0-9]{5}" placeholder="+91-12345-67890" required>
+
+<label>Start Date</label>
+<input type="date" required>
+
+<label>End Date</label>
+<input type="date" required>
+
+<label>Purpose</label>
+<input type="radio" name="p">Medical
+<input type="radio" name="p">Urgent
+<input type="radio" name="p">Other
+
+<textarea placeholder="Reason"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+</section>
+
+<!-- QUERY -->
+<section>
+<div class="card">
+<h2>Submit Query</h2>
+
+<input type="email" id="email1" placeholder="Email">
+<input type="text" id="query" placeholder="Query">
+
+<button onclick="submitQuery()">Submit</button>
+</div>
+</section>
+
+<!-- ROOM REQUEST -->
+<section>
+<div class="card">
+<h2>Room Request</h2>
+
+<input type="email" id="email2" placeholder="Email">
+<input type="text" id="roll" placeholder="Roll No">
+
+<input list="room_type" id="roomType" placeholder="Room Type">
+<datalist id="room_type">
+<option>Single</option>
+<option>Double</option>
+<option>Triple</option>
+</datalist>
+
+<button onclick="requestRoom()">Submit</button>
+</div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+<div class="card">
+<h2>Location</h2>
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6523.238249312919!2d76.8133087858904!3d29.94408008351154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390e3f422f5244e7%3A0x9c630c311d6349b8!2sNIT%20KURUKSHETRA!5e0!3m2!1sen!2sin!4v1776836328944!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="400"></iframe>
+
+</div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h3>Login</h3>
+
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+
+<p id="captchaText"></p>
+<input type="text" id="captchaInput" placeholder="Answer">
+
+<button onclick="login()">Login</button>
+<button onclick="closeLogin()">Close</button>
+<p>Don't have account? <a href="#" onclick="openSignup()">Signup</a></p>
+
+</div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+<div class="modal-content">
+<h3>Signup</h3>
+
+<input type="email" id="signupEmail" placeholder="Email">
+<input type="password" id="signupPass" placeholder="Password">
+
+<button onclick="signup()">Signup</button>
+<button onclick="closeSignup()">Close</button>
+
+</div>
+</div>
+
+<!-- JS -->
+<script>
+
+// CAPTCHA
+let n1 = Math.floor(Math.random()*10);
+let n2 = Math.floor(Math.random()*10);
+
+document.getElementById("captchaText").innerText = `Solve: ${n1} + ${n2}`;
+
+// OPEN/CLOSE MODALS
+function openLogin(){
+    document.getElementById("loginModal").style.display="block";
+}
+
+function closeLogin(){
+    document.getElementById("loginModal").style.display="none";
+}
+
+function openSignup(){
+    closeLogin();
+    document.getElementById("signupModal").style.display="block";
+}
+
+function closeSignup(){
+    document.getElementById("signupModal").style.display="none";
+}
+
+// SIGNUP FUNCTION
+function signup(){
+    let email = document.getElementById("signupEmail").value;
+    let pass = document.getElementById("signupPass").value;
+
+    if(!email || !pass){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // check duplicate
+    let exists = users.find(user => user.email === email);
+    if(exists){
+        alert("User already exists!");
+        return;
+    }
+
+    users.push({email, pass});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Signup successful!");
+    closeSignup();
+}
+
+// LOGIN FUNCTION
+function login(){
+    let email = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+    let captcha = document.getElementById("captchaInput").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let validUser = users.find(user => user.email === email && user.pass === pass);
+
+    if(!validUser){
+        alert("Invalid Email or Password");
+        return;
+    }
+
+    if(captcha != (n1+n2)){
+        alert("Wrong Captcha");
+        return;
+    }
+
+    alert("Login Successful!");
+    closeLogin();
+}
+
+</script>
+
+</body>
+</html>
